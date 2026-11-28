@@ -1,9 +1,7 @@
 # Preview assets
 
-Add release screenshots here before publishing the repository cover:
+Current release cover and responsive screenshots:
 
-- `calmdocs-cover.jpg`: 1600 × 900 px (or 1200 × 630 px) social & README cover
-- `calmdocs-desktop.jpg`: desktop capture at 1440 px wide
-- `calmdocs-mobile.jpg`: mobile capture at 390 px wide
-
-Keep captures clean and free of browser developer tools or extension UI.
+- `calmdocs-cover.png`: 1600 × 960 px social & README cover
+- `calmdocs-desktop.png`: desktop capture at 1440 px wide
+- `calmdocs-mobile.png`: mobile capture at 390 px wide

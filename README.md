@@ -2,6 +2,8 @@
 
 > A calm and minimal one-page HTML documentation and knowledge-base template for software projects, CLI tools, and APIs.
 
+![CalmDocs cover](preview/calmdocs-cover.png)
+
 [Live Demo](https://awekhstudio.github.io/calmdocs/) · [Repository](https://github.com/awekhstudio/calmdocs)
 
 ## Overview
@@ -19,6 +21,12 @@ The included demo documents **Lumen**, a fictional local-first key-value store a
 - Semantic callouts (`Note`, `Tip`, `Warning`), copyable code figures, structured config/API tables, and `<details>` troubleshooting disclosures
 - Clean A4 `@media print` stylesheet and Print / Save PDF button
 - Zero frameworks, external fonts, search servers, or build tooling
+
+## Preview
+
+| Desktop | Mobile |
+| --- | --- |
+| ![CalmDocs desktop preview](preview/calmdocs-desktop.png) | ![CalmDocs mobile preview](preview/calmdocs-mobile.png) |
 
 ## Getting Started
 
