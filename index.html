@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen Manual — Local-First Storage &amp; Sync Reference</title>
+  <meta name="description" content="Official documentation for Lumen v2.4, a calm local-first key-value store and command-line sync tool.">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="canonical" href="https://awekhstudio.github.io/calmdocs/">
+  <meta property="og:title" content="Lumen Manual — Local-First Storage &amp; Sync Reference">
+  <meta property="og:description" content="Official documentation for Lumen v2.4, a calm local-first key-value store and command-line sync tool.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://awekhstudio.github.io/calmdocs/">
+  <meta property="og:image" content="https://awekhstudio.github.io/calmdocs/assets/images/architecture-diagram.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-heading">Skip to documentation</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand" href="#top" aria-label="Lumen Docs home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          Lumen<span>Docs</span>
+        </a>
+        <span class="version-pill">v2.4</span>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+        <span>Menu</span>
+      </button>
+      <nav id="primary-navigation" class="primary-nav" aria-label="Primary" data-navigation>
+        <ul>
+          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="#configuration">Config</a></li>
+          <li><a href="#cli-reference">CLI</a></li>
+          <li><a href="#http-api">API</a></li>
+          <li><a href="#troubleshooting">FAQ</a></li>
+          <li><button class="button button-small" type="button" data-print>Print Manual</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Manual sidebar">
+      <search aria-label="Filter documentation">
+        <div class="search-box">
+          <label for="docs-search">
+            <span>Filter manual</span>
+            <kbd>/</kbd>
+          </label>
+          <input id="docs-search" type="search" placeholder="Filter sections, commands, keys...">
+        </div>
+      </search>
+      <p id="docs-filter-status" class="filter-status" aria-live="polite">Showing 8 of 8 sections.</p>
+
+      <nav class="docs-toc" aria-label="Manual sections">
+        <div>
+          <p class="toc-group-title">Getting Started</p>
+          <ul>
+            <li><a href="#overview">01 · Overview</a></li>
+            <li><a href="#quickstart">02 · Quickstart</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="toc-group-title">Core Concepts</p>
+          <ul>
+            <li><a href="#workspace">03 · Workspace</a></li>
+            <li><a href="#configuration">04 · Configuration</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="toc-group-title">Reference</p>
+          <ul>
+            <li><a href="#cli-reference">05 · CLI Commands</a></li>
+            <li><a href="#http-api">06 · HTTP &amp; JSON API</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="toc-group-title">Operations</p>
+          <ul>
+            <li><a href="#migration">07 · Backup &amp; Migration</a></li>
+            <li><a href="#troubleshooting">08 · Troubleshooting</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="docs-main">
+      <header class="docs-hero">
+        <p class="eyebrow">Documentation · Placeholder reference</p>
+        <h1 id="main-heading" tabindex="-1">Lumen Manual</h1>
+        <p class="lead">Documentation for Lumen, a fictional local-first key-value store and command-line sync tool. Replace this demo product copy with your own project documentation.</p>
+        <p class="hero-meta">
+          <span>Release v2.4.0</span>
+          <span>Single binary · Zero runtime daemon required</span>
+          <span>MIT Open Source</span>
+        </p>
+
+        <figure class="arch-figure">
+          <img src="assets/images/architecture-diagram.svg" width="1200" height="460" fetchpriority="high" alt="Diagram showing CLI and HTTP clients writing to the Lumen Engine append-only journal and exporting deterministic snapshots to a Replica Vault">
+          <figcaption>Figure 1: Local-first write path from client request through append-only journal to replica snapshot.</figcaption>
+        </figure>
+      </header>
+
+      <section class="doc-section" id="overview" tabindex="-1" data-doc-section>
+        <p class="eyebrow">01 · Overview</p>
+        <h2>Architecture &amp; mental model</h2>
+        <p>Lumen stores small application state in an append-only local journal and exports deterministic snapshots whenever you are ready to sync. Every record is plain UTF-8 JSON keyed by a short namespace string.</p>
+        <p>Because reads happen directly from memory-mapped segments on disk, tools built on Lumen stay responsive offline and remain easy to inspect with standard shell utilities.</p>
+
+        <aside class="callout" aria-label="Note">
+          <p class="callout-label">Note</p>
+          <p>All product names, commands, configuration keys, and endpoints in this manual are placeholder demo content for the CalmDocs template.</p>
+        </aside>
+      </section>
+
+      <section class="doc-section" id="quickstart" tabindex="-1" data-doc-section>
+        <p class="eyebrow">02 · Quickstart</p>
+        <h2>Installation &amp; first workspace</h2>
+        <p>Choose your platform below to install the fictional <code>lumen</code> CLI, then initialize a workspace directory.</p>
+
+        <div class="tabs" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Operating system">
+            <button id="tab-unix" role="tab" type="button" aria-selected="true" aria-controls="panel-unix" tabindex="0">macOS &amp; Linux</button>
+            <button id="tab-windows" role="tab" type="button" aria-selected="false" aria-controls="panel-windows" tabindex="-1">Windows</button>
+            <button id="tab-container" role="tab" type="button" aria-selected="false" aria-controls="panel-container" tabindex="-1">Container</button>
+          </div>
+
+          <div id="panel-unix" class="tabpanel" role="tabpanel" aria-labelledby="tab-unix">
+            <figure class="code-figure">
+              <div class="code-header">
+                <figcaption id="code-unix">Shell — Install and verify</figcaption>
+                <button class="copy-button" type="button" data-copy-code>Copy</button>
+              </div>
+              <pre role="region" aria-labelledby="code-unix" tabindex="0"><code>curl -fsSL https://example.com/lumen/install.sh | sh
+lumen --version
+lumen init ./my-vault</code></pre>
+            </figure>
+          </div>
+
+          <div id="panel-windows" class="tabpanel" role="tabpanel" aria-labelledby="tab-windows" hidden>
+            <figure class="code-figure">
+              <div class="code-header">
+                <figcaption id="code-win">PowerShell — Install and verify</figcaption>
+                <button class="copy-button" type="button" data-copy-code>Copy</button>
+              </div>
+              <pre role="region" aria-labelledby="code-win" tabindex="0"><code>winget install Example.LumenCLI
+lumen --version
+lumen init .\my-vault</code></pre>
+            </figure>
+          </div>
+
+          <div id="panel-container" class="tabpanel" role="tabpanel" aria-labelledby="tab-container" hidden>
+            <figure class="code-figure">
+              <div class="code-header">
+                <figcaption id="code-oci">OCI Container — Ephemeral run</figcaption>
+                <button class="copy-button" type="button" data-copy-code>Copy</button>
+              </div>
+              <pre role="region" aria-labelledby="code-oci" tabindex="0"><code>docker run --rm -p 4040:4040 -v "$PWD/data:/var/lib/lumen" ghcr.io/example/lumen:2.4 serve</code></pre>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="workspace" tabindex="-1" data-doc-section>
+        <p class="eyebrow">03 · Workspace</p>
+        <h2>Directory layout</h2>
+        <p>Running <code>lumen init</code> creates a compact, transparent directory tree you can commit to Git or back up with ordinary file tools:</p>
+
+        <figure class="code-figure">
+          <div class="code-header">
+            <figcaption id="code-tree">my-vault/ — Generated structure</figcaption>
+            <button class="copy-button" type="button" data-copy-code>Copy</button>
+          </div>
+          <pre role="region" aria-labelledby="code-tree" tabindex="0"><code>my-vault/
+├── lumen.toml          # Workspace configuration
+├── data/
+│   ├── journal.wal     # Append-only write log
+│   └── index.db        # Rebuilt key lookup table
+└── snapshots/
+    └── 2026-07-27.zst  # Compressed verifiable snapshot</code></pre>
+        </figure>
+
+        <aside class="callout callout--tip" aria-label="Tip">
+          <p class="callout-label">Tip</p>
+          <p>Ignore <code>data/index.db</code> in version control if you prefer smaller diffs; Lumen rebuilds the index automatically from <code>journal.wal</code> on startup.</p>
+        </aside>
+      </section>
+
+      <section class="doc-section" id="configuration" tabindex="-1" data-doc-section>
+        <p class="eyebrow">04 · Configuration</p>
+        <h2>Configuring <code>lumen.toml</code></h2>
+        <p>Every workspace reads a single declarative TOML file at startup. Environment variables prefixed with <code>LUMEN_</code> override any key below.</p>
+
+        <figure class="code-figure">
+          <div class="code-header">
+            <figcaption id="code-toml">lumen.toml — Recommended defaults</figcaption>
+            <button class="copy-button" type="button" data-copy-code>Copy</button>
+          </div>
+          <pre role="region" aria-labelledby="code-toml" tabindex="0"><code>[server]
+bind = "127.0.0.1:4040"
+request_timeout_ms = 2500
+
+[storage]
+journal_path = "data/journal.wal"
+snapshot_interval = "6h"
+verify_checksums = true</code></pre>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Supported configuration keys in lumen.toml</caption>
+            <thead>
+              <tr>
+                <th scope="col">Key</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>server.bind</code></th>
+                <td>String</td>
+                <td><code>127.0.0.1:4040</code></td>
+                <td>Local TCP address for the optional HTTP API server.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>server.request_timeout_ms</code></th>
+                <td>Integer</td>
+                <td><code>2500</code></td>
+                <td>Maximum milliseconds allowed per read or write request.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>storage.snapshot_interval</code></th>
+                <td>Duration</td>
+                <td><code>6h</code></td>
+                <td>Background compaction cadence when running <code>lumen serve</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>storage.verify_checksums</code></th>
+                <td>Boolean</td>
+                <td><code>true</code></td>
+                <td>Validates SHA-256 segment hashes before serving records.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="cli-reference" tabindex="-1" data-doc-section>
+        <p class="eyebrow">05 · CLI Commands</p>
+        <h2>Command-line reference</h2>
+        <p>All commands return exit code <code>0</code> on success, <code>1</code> on invalid arguments, and <code>2</code> on storage verification failure.</p>
+
+        <div class="cli-grid">
+          <article class="cli-card">
+            <h3>lumen init &lt;dir&gt;</h3>
+            <p>Creates a new vault directory with starter <code>lumen.toml</code> and empty journal.</p>
+          </article>
+          <article class="cli-card">
+            <h3>lumen serve [--port 4040]</h3>
+            <p>Starts the local HTTP JSON endpoint and scheduled snapshot writer.</p>
+          </article>
+          <article class="cli-card">
+            <h3>lumen snapshot [--out file]</h3>
+            <p>Writes a deterministic compressed archive of the current journal state.</p>
+          </article>
+          <article class="cli-card">
+            <h3>lumen verify [--strict]</h3>
+            <p>Audits every segment checksum and reports corrupted blocks without mutating data.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section" id="http-api" tabindex="-1" data-doc-section>
+        <p class="eyebrow">06 · HTTP &amp; JSON API</p>
+        <h2>Local REST endpoints</h2>
+        <p>When <code>lumen serve</code> is running, local scripts and desktop apps can read or update records over plain HTTP.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Available v1 HTTP endpoints</caption>
+            <thead>
+              <tr>
+                <th scope="col">Method &amp; Path</th>
+                <th scope="col">Purpose</th>
+                <th scope="col">Success Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>GET /v1/health</code></th>
+                <td>Returns engine version and journal checksum status.</td>
+                <td><code>200 OK</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>GET /v1/records/:key</code></th>
+                <td>Fetches the latest JSON value for a namespaced key.</td>
+                <td><code>200 OK</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>PUT /v1/records/:key</code></th>
+                <td>Appends a new record revision atomically to the journal.</td>
+                <td><code>201 Created</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="code-figure">
+          <div class="code-header">
+            <figcaption id="code-curl">curl — Write and read a record</figcaption>
+            <button class="copy-button" type="button" data-copy-code>Copy</button>
+          </div>
+          <pre role="region" aria-labelledby="code-curl" tabindex="0"><code>curl -X PUT http://127.0.0.1:4040/v1/records/preferences \
+  -H "Content-Type: application/json" \
+  -d '{"theme":"paper","autosave":true}'
+
+curl http://127.0.0.1:4040/v1/records/preferences</code></pre>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="migration" tabindex="-1" data-doc-section>
+        <p class="eyebrow">07 · Backup &amp; Migration</p>
+        <h2>Snapshots &amp; upgrades</h2>
+        <p>Before upgrading major versions, generate a verified snapshot and store it outside the workspace folder.</p>
+
+        <figure class="code-figure">
+          <div class="code-header">
+            <figcaption id="code-backup">Backup and restore workflow</figcaption>
+            <button class="copy-button" type="button" data-copy-code>Copy</button>
+          </div>
+          <pre role="region" aria-labelledby="code-backup" tabindex="0"><code>lumen verify --strict
+lumen snapshot --out ~/backups/lumen-pre-upgrade.zst
+lumen restore ~/backups/lumen-pre-upgrade.zst --target ./restored-vault</code></pre>
+        </figure>
+
+        <aside class="callout callout--warning" aria-label="Warning">
+          <p class="callout-label">Warning</p>
+          <p>Never copy <code>journal.wal</code> manually while <code>lumen serve</code> is actively writing. Always use <code>lumen snapshot</code> or stop the server first.</p>
+        </aside>
+      </section>
+
+      <section class="doc-section" id="troubleshooting" tabindex="-1" data-doc-section>
+        <p class="eyebrow">08 · Troubleshooting</p>
+        <h2>Common questions</h2>
+
+        <div class="faq-list">
+          <details name="docs-faq" class="faq-item">
+            <summary>Port 4040 is already in use on startup</summary>
+            <p>Pass <code>--port 4045</code> to <code>lumen serve</code> or update <code>server.bind</code> in <code>lumen.toml</code>. You can also set <code>LUMEN_SERVER_BIND</code> for one-off runs.</p>
+          </details>
+          <details name="docs-faq" class="faq-item">
+            <summary>Checksum verification reports a truncated tail block</summary>
+            <p>If power was lost mid-write, run <code>lumen repair --dry-run</code> to inspect uncommitted bytes at the end of <code>journal.wal</code> before trimming them.</p>
+          </details>
+          <details name="docs-faq" class="faq-item">
+            <summary>Can I host this documentation template on GitHub Pages?</summary>
+            <p>Yes. CalmDocs uses zero external dependencies and relative paths, so pushing to <code>main</code> works immediately with the included GitHub Pages workflow.</p>
+          </details>
+        </div>
+      </section>
+
+      <p id="docs-empty" class="empty-state" hidden>No documentation sections match your filter. Clear the filter input to view all 8 sections.</p>
+
+      <div class="manual-footer-actions">
+        <button class="button button-secondary button-small" type="button" data-copy-url>Copy manual link</button>
+        <button class="button button-secondary button-small" type="button" data-print>Print / Save PDF</button>
+        <span id="share-status" class="live-feedback" aria-live="polite"></span>
+      </div>
+    </main>
+
+    <aside class="docs-rail" aria-label="Quick reference">
+      <div class="rail-card">
+        <p class="rail-title">Quick reference</p>
+        <p>Press <kbd>/</kbd> anywhere to filter documentation sections, keys, or CLI commands.</p>
+        <dl class="rail-meta">
+          <div>
+            <dt>Current release</dt>
+            <dd><code>v2.4.0</code></dd>
+          </div>
+          <div>
+            <dt>Default port</dt>
+            <dd><code>127.0.0.1:4040</code></dd>
+          </div>
+          <div>
+            <dt>Config file</dt>
+            <dd><code>lumen.toml</code></dd>
+          </div>
+        </dl>
+        <div class="rail-links">
+          <a href="#quickstart">Jump to Quickstart</a>
+          <a href="#http-api">Jump to HTTP API</a>
+          <a href="#troubleshooting">Troubleshooting FAQ</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">&copy; <span data-current-year>2026</span> Lumen Manual · Placeholder documentation demo</p>
+      <div class="footer-links">
+        <span>CalmDocs v1.0.0</span>
+        <a href="LICENSE">MIT License</a>
+        <a href="https://github.com/awekhstudio/calmdocs">GitHub</a>
+        <span>Made by <a href="https://ast.web.id">@awekhstudio</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
